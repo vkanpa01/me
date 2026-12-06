@@ -1,0 +1,75 @@
+/* =====================================================
+   Single-page layout (index.html): hero, auto-revealing
+   banner, and section anchors.
+   ===================================================== */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Banner: hidden over the hero, slides in once the first section reaches the top. */
+.one-page .site-header {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.one-page .site-header.visible { transform: none; }
+
+/* Hero (the original landing screen) */
+.one-page .hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 8vw;
+  bottom: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bbbbbb;
+}
+.scroll-cue:hover { color: #BD5D38; }
+.scroll-cue .cue-line {
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+  transform-origin: top;
+  animation: cue 1.8s ease-in-out infinite;
+}
+@keyframes cue {
+  0%   { transform: scaleY(0); opacity: 1; }
+  60%  { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-cue .cue-line { animation: none; } }
+
+/* Sections */
+.page-section {
+  scroll-margin-top: 52px;          /* land below the fixed banner */
+  border-top: 1px solid #e5dfd5;
+}
+
+.page-section .inner-content { padding-top: 4rem; padding-bottom: 5rem; }
+
+.site-footer {
+  padding: 2rem 8vw 3rem;
+  font-size: 0.72rem;
+  color: #bbbbbb;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .one-page .site-nav { gap: 1rem; }
+  .one-page .site-nav a { font-size: 0.62rem; letter-spacing: 0.06em; }
+}
+@media (max-width: 640px) {
+  .one-page .site-header { padding: 0 4vw; }
+  .one-page .site-name { display: none; }
+  .one-page .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+}

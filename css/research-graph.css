@@ -1,0 +1,184 @@
+/* Research Graph section */
+/* ============ Research Graph (draft, page-local styles) ============ */
+.graph-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 4vw 5rem;
+}
+
+.graph-content .section-title { margin-bottom: 0.75rem; }
+
+.graph-intro {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #888888;
+  max-width: 640px;
+  margin-bottom: 1.25rem;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #aaaaaa;
+  margin-bottom: 1rem;
+}
+
+.graph-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.legend-rect { width: 18px; height: 11px; border: 1.5px solid #111; }
+.legend-oval { width: 20px; height: 12px; border: 1.5px solid #111; border-radius: 50%; }
+.legend-star { color: #BD5D38; font-size: 0.9rem; }
+
+#research-graph {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+/* edges */
+.edge path { fill: none; stroke: #444; stroke-width: 1.4; }
+.edge.double path.outer { stroke: #444; stroke-width: 5; }
+.edge.double path.inner { stroke: var(--bg); stroke-width: 2; }
+.edge.dotted path { stroke-width: 1.8; stroke-dasharray: 0.1 5; stroke-linecap: round; }
+
+/* nodes */
+.node { cursor: pointer; outline: none; }
+/* .shape = clean, invisible-stroke fill (hit area); .sketch = hand-drawn outline on top */
+.node .shape { fill: var(--bg); stroke: none; transition: fill 0.15s; }
+.node .sketch { fill: none; stroke: #111111; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: stroke 0.15s; }
+.node .sketch.pass2 { stroke-width: 1; opacity: 0.75; }
+.node text { fill: #333333; pointer-events: none; }
+.node.domain .sketch { stroke-width: 1.8; }
+.node.domain .sketch.pass2 { stroke-width: 1.3; }
+.node.domain text { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; fill: #111111; }
+.node.project text { font-size: 13px; font-weight: 400; }
+.node .ehhop-star { fill: #BD5D38; font-size: 18px; }
+
+.node:hover .sketch,
+.node:focus-visible .sketch,
+.node.selected .sketch { stroke: #BD5D38; }
+.node.selected .shape { fill: #fbf3ef; }
+.node.selected .sketch { stroke-width: 2; }
+
+/* dimming when a node is in focus */
+.node, .edge { transition: opacity 0.2s ease; }
+#research-graph.focusing .node:not(.lit),
+#research-graph.focusing .edge:not(.lit) { opacity: 0.12; }
+#research-graph.focusing .edge.lit path:not(.inner) { stroke: #BD5D38; }
+#research-graph.focusing .node.lit .sketch { stroke: #BD5D38; }
+#arrow-lit path { fill: #BD5D38; }
+
+/* ============ Side panel ============ */
+.project-panel {
+  position: fixed;
+  top: 52px;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  background: var(--bg);
+  border-left: 1px solid #e5dfd5;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.05);
+  padding: 2.25rem 2rem 3rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 90;
+}
+
+.project-panel.open { transform: translateX(0); }
+
+.project-panel .panel-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  border: none;
+  background: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #aaaaaa;
+  cursor: pointer;
+}
+
+.project-panel .panel-close:hover { color: #111111; }
+
+.project-panel .panel-domain {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aaaaaa;
+  margin-bottom: 0.5rem;
+}
+
+.project-panel .panel-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  padding-right: 1.5rem;
+}
+
+.project-panel .panel-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+
+.project-panel .panel-tag {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  color: #888888;
+}
+
+.project-panel .panel-tag.ehhop { border-color: #BD5D38; color: #BD5D38; }
+
+.project-panel .panel-heading {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aaaaaa;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.project-panel .panel-body p {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #555555;
+  margin-bottom: 0.6rem;
+}
+
+.project-panel .panel-links { list-style: none; }
+
+.project-panel .panel-links li {
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ebe5dc;
+}
+
+.project-panel .panel-links a { color: #111111; font-weight: 500; }
+.project-panel .panel-links a:hover { color: #BD5D38; }
+.project-panel .panel-links .link-type { color: #aaaaaa; font-size: 0.75rem; margin-right: 0.4rem; }
+.project-panel .panel-empty { font-size: 0.8rem; color: #bbbbbb; font-style: italic; }
+
+.project-panel .panel-hint {
+  position: absolute;
+  top: 1.2rem;
+  left: 2rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cccccc;
+}
+
+@media (max-width: 640px) {
+  .graph-content { padding: 2rem 3vw 4rem; }
+  .project-panel { width: 100vw; }
+}

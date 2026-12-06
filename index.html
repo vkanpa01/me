@@ -7,43 +7,327 @@
     <meta name="description" content="Vivek Kanpa — PhD researcher in AI and computational genomics at the Icahn School of Medicine at Mount Sinai.">
     <title>Vivek Kanpa</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="css/resume.css" rel="stylesheet">
+    <link href="css/one-page.css" rel="stylesheet">
+    <link href="css/publications.css" rel="stylesheet">
+    <link href="css/research-graph.css" rel="stylesheet">
+    <link href="css/research-map.css" rel="stylesheet">
+    <link href="css/fun.css" rel="stylesheet">
   </head>
 
-  <body class="landing-page">
+  <body class="one-page">
 
-    <main class="landing">
+    <!-- Banner: hidden over the hero, slides in on scroll. Links scroll to sections. -->
+    <header class="site-header" id="site-header">
+      <a href="#top" class="site-name">Vivek Kanpa</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#map">Research Map</a>
+        <a href="#graph">Research Graph</a>
+        <a href="#publications">Publications</a>
+        <a href="#fun">Fun</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="landing hero" id="top">
       <div class="landing-content">
 
         <div class="landing-identity">
           <h1>Vivek Kanpa</h1>
-          <p class="landing-role">AI &amp; Preventive Medicine &middot; Icahn School of Medicine at Mount Sinai</p>
+          <p class="landing-role">Doctoral Candidate &middot; Icahn School of Medicine at Mount Sinai</p>
         </div>
 
-        <nav class="landing-nav">
-          <a href="experience.html">Computational Medicine Research</a>
-          <a href="research.html">Projects Beyond Terminal</a>
-          <a href="publications.html">Publications</a>
-          <a href="education.html">Education</a>
-          <a href="fun.html">Fun</a>
-          <a href="contact.html">Contact</a>
+        <nav class="landing-nav" aria-label="Sections">
+          <a href="#map">Research Map</a>
+          <a href="#graph">Research Graph</a>
+          <a href="#publications">Publications</a>
+          <a href="#fun">Fun</a>
+          <a href="#contact">Contact</a>
         </nav>
 
         <div class="landing-social">
           <a href="https://substack.com/@vivekkanpa" target="_blank" rel="noopener noreferrer" aria-label="Substack">
-            <i class="fa fa-book"></i>
+            <i class="fa-solid fa-book"></i>
           </a>
           <a href="https://www.linkedin.com/in/vivek-kanpa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i class="fa fa-linkedin"></i>
+            <i class="fa-brands fa-linkedin"></i>
           </a>
           <a href="https://github.com/vkanpa184" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <i class="fa fa-github"></i>
+            <i class="fa-brands fa-github"></i>
           </a>
         </div>
 
       </div>
-    </main>
+      <a class="scroll-cue" href="#map"><span class="cue-line"></span>Scroll</a>
+    </section>
+
+    <!-- ============ RESEARCH MAP ============ -->
+    <section class="page-section" id="map">
+        <div class="map-content">
+        <h2 class="section-title">Research Map</h2>
+        <p class="map-intro">
+          I've been blessed to work with incredible researchers and institutions around the world. Drag the globe to 
+          read about the labs, companies and collaborators that have shaped my work!
+        </p>
+
+        <div class="map-layout">
+          <div class="globe-wrap">
+            <svg id="globe" viewBox="0 0 600 600" role="img" aria-label="Globe of research locations">
+              <defs>
+                <!-- round "lens": zoomed views stay inside the globe's circle -->
+                <clipPath id="lens"><circle cx="300" cy="300" r="269"></circle></clipPath>
+              </defs>
+              <g clip-path="url(#lens)">
+                <g id="globe-base"></g>
+                <g id="globe-lines"></g>
+                <g id="globe-markers"></g>
+              </g>
+              <g id="globe-outline"></g>
+            </svg>
+            <div class="globe-hint">
+              <div class="map-legend">
+                <span><i class="lg-dot"></i>Base</span>
+                <span><i class="lg-ring"></i>Collaborator</span>
+                <span><i class="lg-dash"></i>Path</span>
+                <span><i class="lg-dots"></i>Collaboration</span>
+              </div>
+              <button class="globe-reset" id="globe-reset">Reset view</button>
+            </div>
+          </div>
+
+          <ol class="stops" id="stops"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH GRAPH ============ -->
+    <section class="page-section" id="graph">
+        <div class="graph-content">
+        <h2 class="section-title">Research Graph</h2>
+        <p class="graph-intro">
+          A digital rendering of my research whiteboard. Click on a project to read more about it!
+        </p>
+
+        <div class="graph-legend">
+          <span><i class="legend-rect"></i>Clinical domain</span>
+          <span><i class="legend-oval"></i>Research project</span>
+          <span><b class="legend-star">★</b>EHHOP Student-Run Free Clinic</span>
+        </div>
+
+        <svg id="research-graph" viewBox="0 0 1000 720" role="img"
+             aria-label="Graph of research projects grouped by clinical domain">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#444"></path>
+            </marker>
+            <marker id="arrow-lit" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z"></path>
+            </marker>
+          </defs>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section class="page-section" id="publications">
+      <div class="pubs-content">
+        <h2 class="section-title">Publications</h2>
+        <p class="pubs-placeholder">Under construction! Here's my <a href="https://scholar.google.com/citations?hl=en&amp;user=BfCqpLsAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> for now.</p>
+
+        <!-- Paper list, hidden for now. To restore: delete the placeholder above and this comment's
+             first/last lines, and change <!~~ / ~~> back to normal HTML comment markers.
+        <p class="pubs-note"><sup>*</sup> Co-first author</p>
+
+        <!~~ One <li class="pub"> per paper. Buttons: copy a .pub-btn (e.g. for Code: fa-solid fa-code). ~~>
+        <ol class="pubs">
+          <li class="pub">
+            <div class="pub-year">2026</div>
+            <div class="pub-main">
+              <h3 class="pub-title">Comparison of Symptom Burden Between Telepsychiatry and In-Person Care Across the COVID-19 Pandemic in a Student-Run Free Clinic</h3>
+              <p class="pub-authors">Ryan Afreen<sup>*</sup>, Christian A. Porras<sup>*</sup>, Annabelle Elikan<sup>*</sup>, Pamela Toh, Emma Agudelo, Taelor Matos, <strong class="pub-me">Vivek Nandhan Kanpa</strong>, Samuel K. Powell, Jacob M. Appel, Craig Katz</p>
+              <p class="pub-venue">Submitted to <em>BMJ Open Quality</em></p>
+              <div class="pub-actions"><span class="pub-status">Under review</span></div>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="pub-year">2026</div>
+            <div class="pub-main">
+              <h3 class="pub-title">SudokuImputer: A Best-in-Class Graph Framework for MNAR and MAR Missing Data Imputation</h3>
+              <p class="pub-authors"><strong class="pub-me">Vivek Nandhan Kanpa</strong>, Riddhishrree Badhan<sup>*</sup>, Vineeth Kanpa<sup>*</sup></p>
+              <p class="pub-venue"><em>Journal of Big Data &amp; Artificial Intelligence</em></p>
+              <div class="pub-actions"><a class="pub-btn" href="https://jbdai.org/index.php/JBDAI/article/view/64/37" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>Paper</a></div>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="pub-year">2025</div>
+            <div class="pub-main">
+              <h3 class="pub-title">Extracting clinical chief complaints from patient-physician conversations with a symbolic reasoning model</h3>
+              <p class="pub-authors"><strong class="pub-me">Vivek Nandhan Kanpa</strong><sup>*</sup>, David D'Onofrio<sup>*</sup>, Nandini Samanta, Mikio Tada, Shrey Patel<sup>*</sup></p>
+              <p class="pub-venue"><em>MedRXiv</em></p>
+              <div class="pub-actions"><a class="pub-btn" href="https://www.medrxiv.org/content/10.64898/2025.12.10.25341937v1.full" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>Paper</a></div>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="pub-year">2024</div>
+            <div class="pub-main">
+              <h3 class="pub-title">Cost-benefit analysis of non-AI and AI models implemented for predicting chief complaints</h3>
+              <p class="pub-authors">David D'Onofrio<sup>*</sup>, Shrey Patel<sup>*</sup>, Nandini Samanta<sup>*</sup>, Mikio Tada<sup>*</sup>, <strong class="pub-me">Vivek Kanpa</strong><sup>*</sup></p>
+              <p class="pub-venue"><em>PRISM</em></p>
+              <div class="pub-actions"><a class="pub-btn" href="https://carolinaprism.unc.edu/wp-content/uploads/sites/5719/2024/12/Volume-1-Issue-3-December-2024.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>Paper</a></div>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="pub-year">2020</div>
+            <div class="pub-main">
+              <h3 class="pub-title">Preliminary Evidence of the Role of Medial Prefrontal Cortex in Self-Enhancement: A Transcranial Magnetic Stimulation Study</h3>
+              <p class="pub-authors">Birgitta Taylor-Lillquist, <strong class="pub-me">Vivek Kanpa</strong>, Maya Crawford, Mehdi El Filali, Julia Oakes, Alex Jonasz, Amanda Disney, Julian Paul Keenan</p>
+              <p class="pub-venue"><em>Brain Sciences</em></p>
+              <div class="pub-actions"><a class="pub-btn" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7464708/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i>Paper</a></div>
+            </div>
+          </li>
+        </ol>
+        -->
+      </div>
+    </section>
+
+    <!-- ============ FUN ============ -->
+    <section class="page-section" id="fun">
+        <div class="fun-content">
+        <h2 class="section-title">Fun</h2>
+
+        <!-- ============ 01 · MIXES ============ -->
+        <section class="fun-block" id="mixes">
+          <div class="eyebrow">01 · Mixes</div>
+          <h2>Beats by SQUID</h2>
+          <p class="lede">Check my mixes out! Press play and keep scrolling.</p>
+          <div class="player-frame">
+            <iframe height="420" scrolling="no" allow="autoplay; encrypted-media" loading="lazy"
+                    title="Beats by SQUID — SoundCloud playlist"
+                    src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F2340857460&color=%23bd5d38&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          </div>
+
+          <!-- Each row's photos share one height: flex-grow = width / height of the photo. -->
+          <div class="dj-gallery">
+            <div class="dj-row">
+              <figure style="--ar: 1.5"><img src="fun-assets/web/DJ_2025.jpg" alt="DJing a set in 2025" loading="lazy"></figure>
+              <figure style="--ar: 0.671"><img src="fun-assets/web/DJ_2025_Vertical.jpg" alt="Behind the decks in 2025" loading="lazy"></figure>
+            </div>
+            <div class="dj-row">
+              <figure style="--ar: 0.667"><img src="fun-assets/web/DJ_2026_Vertical.jpg" alt="Behind the decks in 2026" loading="lazy"></figure>
+              <figure style="--ar: 1.5"><img src="fun-assets/web/DJ_2026.jpg" alt="DJing a set in 2026" loading="lazy"></figure>
+            </div>
+          </div>
+          <p class="booking">Book me for $30/hour! Email <a href="mailto:vkanpa184@gmail.com">vkanpa184@gmail.com</a> for details.</p>
+        </section>
+
+        <!-- ============ 02 · MILES ============ -->
+        <section class="fun-block" id="miles">
+          <div class="eyebrow">02 · Miles</div>
+          <h2>Central Park, lap by lap</h2>
+          <p class="lede">
+            Every Central Park loop I've run since starting my PhD at Mount Sinai. The dot goes around once
+            per loop, and the shading underneath shows all the paths I've run (from activities on Strava).
+          </p>
+          <svg class="viz" id="park" viewBox="0 0 1000 250" role="img" aria-label="Animated Central Park loops"></svg>
+
+          <div class="timeline-controls">
+            <button class="play-btn" id="play" aria-label="Pause"></button>
+            <div class="speeds" id="speeds"></div>
+            <div class="now-date" id="now-date"></div>
+          </div>
+          <svg class="viz" id="timeline" viewBox="0 0 1000 86" role="slider" aria-label="Timeline of Central Park loops"></svg>
+          <div class="stat-row" id="park-stats"></div>
+        </section>
+
+        <!-- ============ 03 · MEMORIES ============ -->
+        <section class="fun-block" id="europe">
+          <div class="eyebrow">03 · Memories</div>
+          <h2>Postcards from Europe</h2>
+          <p class="lede">A digital photo album from my year in Europe!</p>
+          <svg class="viz" id="europe-map" viewBox="0 0 1000 680" role="img" aria-label="Map of Europe; visited countries are clickable"></svg>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="page-section" id="contact">
+      <div class="inner-content">
+        <h2 class="section-title">Contact</h2>
+
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Personal</span>
+            <span class="contact-value"><a href="mailto:vkanpa184@gmail.com">vkanpa184@gmail.com</a></span>
+          </li>
+          <li>
+            <span class="contact-label">Academic</span>
+            <span class="contact-value"><a href="mailto:vivek.kanpa@icahn.mssm.edu">vivek.kanpa@icahn.mssm.edu</a></span>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value"><a href="https://www.linkedin.com/in/vivek-kanpa/" target="_blank" rel="noopener noreferrer">vivek-kanpa</a></span>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value"><a href="https://github.com/vkanpa184" target="_blank" rel="noopener noreferrer">vkanpa184</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">&copy; 2026 Vivek Kanpa</footer>
+
+    <!-- Side panels and lightbox (fixed overlays) -->
+      <aside class="project-panel" id="project-panel" aria-hidden="true">
+      <span class="panel-hint" id="panel-hint"></span>
+      <button class="panel-close" id="project-close" aria-label="Close">&times;</button>
+      <div id="panel-content"></div>
+    </aside>
+
+      <aside class="travel-panel" id="travel-panel" aria-hidden="true">
+      <button class="panel-close" id="travel-close" aria-label="Close">&times;</button>
+      <div id="travel-content"></div>
+    </aside>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+      <img alt="">
+      <p></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="js/fun-data.js"></script>
+    <script src="js/uk-nations.js"></script>
+    <script src="js/research-graph.js"></script>
+    <script src="js/research-map.js"></script>
+    <script src="js/fun.js"></script>
+    <script>
+      /* Banner reveal + highlight the section in view. */
+      (function () {
+        const header = document.getElementById('site-header');
+        const links = [...header.querySelectorAll('.site-nav a')];
+
+        // Show the banner once the hero has scrolled up under it.
+        new IntersectionObserver(([e]) => header.classList.toggle('visible', !e.isIntersecting),
+          { rootMargin: '-52px 0px 0px 0px' }).observe(document.getElementById('top'));
+
+        // Active link = the section crossing the middle of the screen.
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+          });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+        document.querySelectorAll('.page-section').forEach(s => spy.observe(s));
+      })();
+    </script>
 
   </body>
 
